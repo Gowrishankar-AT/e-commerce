@@ -52,16 +52,20 @@ class _LoginScreenState extends State<LoginScreen>
         context.go('/');
       }
     } catch (e) {
+      if(mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('Failed to log in: $e'),
           backgroundColor: Colors.redAccent,
         ),
       );
+      }
     }
-    setState(() {
-      _isLoading = false;
-    });
+    if(mounted){
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override
@@ -144,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen>
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: const Color.fromRGBO(255, 255, 255, 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: TextField(
@@ -176,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen>
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: const Color.fromRGBO(0, 0, 0, 0.2),
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),

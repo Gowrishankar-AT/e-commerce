@@ -14,21 +14,21 @@ class OrderHistoryScreen extends StatelessWidget {
         items: [],
         total: 50.0,
         status: 'Delivered',
-        orderDate: DateTime(2023, 10, 26),
+        date: DateTime(2023, 10, 26),
       ),
       Order(
         id: '2',
         items: [],
         total: 75.0,
         status: 'On the way',
-        orderDate: DateTime(2023, 10, 28),
+        date: DateTime(2023, 10, 28),
       ),
       Order(
         id: '3',
         items: [],
         total: 120.0,
         status: 'Ordered',
-        orderDate: DateTime(2023, 10, 30),
+        date: DateTime(2023, 10, 30),
       ),
     ];
 
@@ -41,7 +41,7 @@ class OrderHistoryScreen extends StatelessWidget {
             margin: const EdgeInsets.all(8.0),
             child: ListTile(
               title: Text('Order #${order.id}'),
-              subtitle: Text('Status: ${order.status}\nDate: ${order.orderDate}'),
+              subtitle: Text('Status: ${order.status}\nDate: ${order.date}'),
               trailing: Text('\$${order.total.toStringAsFixed(2)}'),
               onTap: () {
                 context.go('/order/${order.id}');

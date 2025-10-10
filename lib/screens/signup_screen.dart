@@ -68,9 +68,11 @@ class _SignUpScreenState extends State<SignUpScreen>
       }
     }
 
-    setState(() {
-      _isLoading = false;
-    });
+    if (mounted) {
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override
@@ -171,7 +173,7 @@ class _SignUpScreenState extends State<SignUpScreen>
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.1),
+        color: const Color.fromRGBO(255, 255, 255, 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: TextFormField(
@@ -205,7 +207,7 @@ class _SignUpScreenState extends State<SignUpScreen>
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: const Color.fromRGBO(0, 0, 0, 0.2),
               blurRadius: 10,
               offset: const Offset(0, 5),
             ),

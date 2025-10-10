@@ -23,7 +23,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     // Set initial values if user is not null
     if (user != null) {
-      _nameController.text = user.displayName ?? '';
+      _nameController.text = user.email;
       // These fields are not in the default user object, so we'll use placeholders
       _addressController.text = '123 Main St';
       _mobileController.text = '123-456-7890';

@@ -8,6 +8,18 @@ class WishlistProvider with ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  bool isFavorite(Product product) {
+    return _items.any((item) => item.id == product.id);
+  }
+
+  void toggleFavorite(Product product) {
+    if (isFavorite(product)) {
+      removeFromWishlist(product.id);
+    } else {
+      addToWishlist(product);
+    }
+  }
+
   Future<void> addToWishlist(Product product) async {
     _isLoading = true;
     notifyListeners();
