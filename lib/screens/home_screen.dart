@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -143,15 +142,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                     },
                                   ),
                                   IconButton(
-                                    icon: wishlistProvider.isFavorite(product)
+                                    icon: wishlistProvider.isWishlisted(product)
                                         ? const Icon(Icons.favorite, color: Colors.red)
                                         : const Icon(Icons.favorite_border),
                                     onPressed: () {
-                                      wishlistProvider.toggleFavorite(product);
+                                      wishlistProvider.toggleWishlist(product);
                                       ScaffoldMessenger.of(context).showSnackBar(
                                         SnackBar(
                                           content: Text(
-                                            wishlistProvider.isFavorite(product)
+                                            wishlistProvider.isWishlisted(product)
                                                 ? 'Added to wishlist'
                                                 : 'Removed from wishlist',
                                           ),

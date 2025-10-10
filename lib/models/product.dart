@@ -1,3 +1,5 @@
+import 'package:myapp/models/review.dart';
+
 class Product {
   final String id;
   final String name;
@@ -5,6 +7,9 @@ class Product {
   final double price;
   final String imageUrl;
   final String category;
+  final double rating;
+  final List<Review> reviews;
+  final Map<String, String> specifications;
 
   Product({
     required this.id,
@@ -13,5 +18,8 @@ class Product {
     required this.price,
     required this.imageUrl,
     required this.category,
+    required this.rating,
+    required this.reviews,
+    required this.specifications,
   });
 }

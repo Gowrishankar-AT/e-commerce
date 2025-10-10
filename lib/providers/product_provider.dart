@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:myapp/models/product.dart';
+import 'package:myapp/models/review.dart';
 
 class ProductProvider with ChangeNotifier {
   List<Product> _products = [];
@@ -19,7 +20,6 @@ class ProductProvider with ChangeNotifier {
   Future<void> fetchProducts() async {
     _isLoading = true;
     notifyListeners();
-    // Simulate a network call
     await Future.delayed(const Duration(seconds: 1));
     _products = _mockProducts;
     _isLoading = false;
@@ -27,7 +27,6 @@ class ProductProvider with ChangeNotifier {
   }
 
   Future<void> fetchCategories() async {
-    // Simulate a network call
     await Future.delayed(const Duration(seconds: 1));
     _categories = _mockCategories;
     notifyListeners();
@@ -36,7 +35,6 @@ class ProductProvider with ChangeNotifier {
   Future<void> fetchProductsByCategory(String category) async {
     _isLoading = true;
     notifyListeners();
-    // Simulate a network call
     await Future.delayed(const Duration(seconds: 1));
     _products = _mockProducts.where((p) => p.category == category).toList();
     _isLoading = false;
@@ -46,7 +44,6 @@ class ProductProvider with ChangeNotifier {
   Future<void> searchProducts(String query) async {
     _isLoading = true;
     notifyListeners();
-    // Simulate a network call
     await Future.delayed(const Duration(seconds: 1));
     _products = _mockProducts
         .where((p) => p.name.toLowerCase().contains(query.toLowerCase()))
@@ -66,34 +63,97 @@ class ProductProvider with ChangeNotifier {
     Product(
       id: '1',
       name: 'Laptop',
-      description: 'A high-performance laptop.',
+      description:
+          'A high-performance laptop with a sleek design and powerful features. Perfect for both work and play, this laptop offers a stunning display, a comfortable keyboard, and a long-lasting battery.',
       price: 1200,
-      imageUrl: 'https://picsum.photos/id/1/200/300',
+      imageUrl: 'https://picsum.photos/id/1/400/300',
       category: 'Electronics',
+      rating: 4.5,
+      reviews: [
+        Review(
+            reviewerName: 'John Doe',
+            rating: 5,
+            comment: 'Excellent laptop! Highly recommended.'),
+        Review(
+            reviewerName: 'Jane Smith',
+            rating: 4,
+            comment: 'Great value for the price.'),
+      ],
+      specifications: {
+        'Processor': 'Intel Core i7',
+        'RAM': '16GB',
+        'Storage': '512GB SSD',
+        'Display': '15.6\" Full HD',
+      },
     ),
     Product(
       id: '2',
       name: 'T-shirt',
-      description: 'A comfortable cotton t-shirt.',
+      description:
+          'A comfortable and stylish t-shirt made from 100% premium cotton. This t-shirt is perfect for everyday wear and is available in a variety of colors.',
       price: 25,
-      imageUrl: 'https://picsum.photos/id/2/200/300',
+      imageUrl: 'https://picsum.photos/id/2/400/300',
       category: 'Clothing',
+      rating: 4.2,
+      reviews: [
+        Review(
+            reviewerName: 'Alice',
+            rating: 5,
+            comment: 'So soft and comfortable!'),
+        Review(reviewerName: 'Bob', rating: 3, comment: 'A bit smaller than expected.'),
+      ],
+      specifications: {
+        'Material': '100% Cotton',
+        'Fit': 'Regular',
+        'Sleeve': 'Short Sleeve',
+      },
     ),
     Product(
       id: '3',
       name: 'Flutter for Beginners',
-      description: 'A book about Flutter.',
+      description:
+          'A comprehensive guide to learning Flutter, Google\'s popular cross-platform mobile framework. This book is perfect for beginners who want to learn how to build beautiful and high-performance mobile apps.',
       price: 40,
-      imageUrl: 'https://picsum.photos/id/3/200/300',
+      imageUrl: 'https://picsum.photos/id/3/400/300',
       category: 'Books',
+      rating: 4.8,
+      reviews: [
+        Review(
+            reviewerName: 'Charlie',
+            rating: 5,
+            comment: 'The best book for learning Flutter!'),
+        Review(
+            reviewerName: 'David',
+            rating: 4,
+            comment: 'Very helpful and easy to understand.'),
+      ],
+      specifications: {
+        'Author': 'John Smith',
+        'Pages': '300',
+        'Language': 'English',
+      },
     ),
     Product(
       id: '4',
       name: 'Coffee Maker',
-      description: 'A drip coffee maker.',
+      description:
+          'A modern and easy-to-use coffee maker that brews delicious coffee every time. This coffee maker features a programmable timer, a large carafe, and a keep-warm function.',
       price: 60,
-      imageUrl: 'https://picsum.photos/id/4/200/300',
+      imageUrl: 'https://picsum.photos/id/4/400/300',
       category: 'Home',
+      rating: 4.0,
+      reviews: [
+        Review(
+            reviewerName: 'Eve',
+            rating: 4,
+            comment: 'Makes great coffee, but a bit slow.'),
+        Review(reviewerName: 'Frank', rating: 4, comment: 'Good value for the money.'),
+      ],
+      specifications: {
+        'Capacity': '12 cups',
+        'Color': 'Black',
+        'Power': '900W',
+      },
     ),
   ];
 }

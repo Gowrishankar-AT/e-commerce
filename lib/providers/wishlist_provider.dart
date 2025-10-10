@@ -8,12 +8,12 @@ class WishlistProvider with ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  bool isFavorite(Product product) {
+  bool isWishlisted(Product product) {
     return _items.any((item) => item.id == product.id);
   }
 
-  void toggleFavorite(Product product) {
-    if (isFavorite(product)) {
+  void toggleWishlist(Product product) {
+    if (isWishlisted(product)) {
       removeFromWishlist(product.id);
     } else {
       addToWishlist(product);
