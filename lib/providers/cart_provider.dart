@@ -3,7 +3,7 @@ import 'package:myapp/models/cart_item.dart';
 import 'package:myapp/models/product.dart';
 
 class CartProvider with ChangeNotifier {
-  List<CartItem> _items = [];
+  final List<CartItem> _items = [];
   List<CartItem> get items => _items;
 
   bool _isLoading = false;

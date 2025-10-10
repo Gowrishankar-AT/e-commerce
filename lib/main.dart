@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -12,6 +13,7 @@ import 'package:myapp/screens/product_detail_screen.dart';
 import 'package:myapp/screens/profile_screen.dart';
 import 'package:myapp/screens/signup_screen.dart';
 import 'package:myapp/screens/wishlist_screen.dart';
+import 'package:myapp/widgets/main_layout.dart';
 
 void main() {
   runApp(
@@ -21,12 +23,13 @@ void main() {
   );
 }
 
+final _rootNavigatorKey = GlobalKey<NavigatorState>();
+final _shellNavigatorKey = GlobalKey<NavigatorState>();
+
 final _router = GoRouter(
+  navigatorKey: _rootNavigatorKey,
+  initialLocation: '/',
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const HomeScreen(),
-    ),
     GoRoute(
       path: '/login',
       builder: (context, state) => const LoginScreen(),
@@ -35,37 +38,49 @@ final _router = GoRouter(
       path: '/signup',
       builder: (context, state) => const SignUpScreen(),
     ),
-    GoRoute(
-      path: '/product/:id',
-      builder: (context, state) => ProductDetailScreen(
-        productId: state.pathParameters['id']!,
-      ),
-    ),
-    GoRoute(
-      path: '/cart',
-      builder: (context, state) => const CartScreen(),
-    ),
-    GoRoute(
-      path: '/wishlist',
-      builder: (context, state) => const WishlistScreen(),
-    ),
-    GoRoute(
-      path: '/checkout',
-      builder: (context, state) => const CheckoutScreen(),
-    ),
-    GoRoute(
-      path: '/orders',
-      builder: (context, state) => const OrderHistoryScreen(),
-    ),
-    GoRoute(
-      path: '/order/:id',
-      builder: (context, state) => OrderTrackingScreen(
-        orderId: state.pathParameters['id']!,
-      ),
-    ),
-    GoRoute(
-      path: '/profile',
-      builder: (context, state) => const ProfileScreen(),
+    ShellRoute(
+      navigatorKey: _shellNavigatorKey,
+      builder: (context, state, child) {
+        return MainLayout(child: child);
+      },
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (context, state) => const HomeScreen(),
+        ),
+        GoRoute(
+          path: '/product/:id',
+          builder: (context, state) => ProductDetailScreen(
+            productId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/cart',
+          builder: (context, state) => const CartScreen(),
+        ),
+        GoRoute(
+          path: '/wishlist',
+          builder: (context, state) => const WishlistScreen(),
+        ),
+        GoRoute(
+          path: '/checkout',
+          builder: (context, state) => const CheckoutScreen(),
+        ),
+        GoRoute(
+          path: '/orders',
+          builder: (context, state) => const OrderHistoryScreen(),
+        ),
+        GoRoute(
+          path: '/order/:id',
+          builder: (context, state) => OrderTrackingScreen(
+            orderId: state.pathParameters['id']!,
+          ),
+        ),
+        GoRoute(
+          path: '/profile',
+          builder: (context, state) => const ProfileScreen(),
+        ),
+      ],
     ),
   ],
 );

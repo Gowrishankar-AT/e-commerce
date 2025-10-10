@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:myapp/models/product.dart';
 
 class WishlistProvider with ChangeNotifier {
-  List<Product> _items = [];
+  final List<Product> _items = [];
   List<Product> get items => _items;
 
   bool _isLoading = false;
