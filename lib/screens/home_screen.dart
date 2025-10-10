@@ -1,7 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:myapp/providers/product_provider.dart';
+import 'package:myapp/providers/cart_provider.dart';
+import 'package:myapp/providers/wishlist_provider.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -17,31 +20,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final productProvider = Provider.of<ProductProvider>(context);
+    final cartProvider = Provider.of<CartProvider>(context);
+    final wishlistProvider = Provider.of<WishlistProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('E-Commerce App'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.shopping_cart),
-            onPressed: () {
-              context.go('/cart');
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.favorite),
-            onPressed: () {
-              context.go('/wishlist');
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.person),
-            onPressed: () {
-              context.go('/profile');
-            },
-          ),
-        ],
-      ),
       body: Column(
         children: [
           Padding(
@@ -110,35 +92,78 @@ class _HomeScreenState extends State<HomeScreen> {
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      childAspectRatio: 3 / 4,
+                      childAspectRatio: 0.7,
                     ),
                     itemCount: productProvider.products.length,
                     itemBuilder: (context, index) {
                       final product = productProvider.products[index];
-                      return GestureDetector(
-                        onTap: () {
-                          context.go('/product/${product.id}');
-                        },
-                        child: Card(
-                          child: Column(
-                            children: [
-                              Expanded(
+                      return Card(
+                        margin: const EdgeInsets.all(8.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () {
+                                  context.go('/product/${product.id}');
+                                },
                                 child: Image.network(
                                   product.imageUrl,
                                   fit: BoxFit.cover,
+                                  width: double.infinity,
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Text(
-                                  product.name,
-                                  style: const TextStyle(
-                                      fontWeight: FontWeight.bold),
-                                ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Text(
+                                product.name,
+                                style: const TextStyle(fontWeight: FontWeight.bold),
                               ),
-                              Text('\$${product.price}'),
-                            ],
-                          ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Text('\$${product.price}'),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  IconButton(
+                                    icon: const Icon(Icons.add_shopping_cart),
+                                    onPressed: () {
+                                      cartProvider.addToCart(product);
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        const SnackBar(
+                                          content: Text('Added to cart'),
+                                          duration: Duration(seconds: 1),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  IconButton(
+                                    icon: wishlistProvider.isFavorite(product)
+                                        ? const Icon(Icons.favorite, color: Colors.red)
+                                        : const Icon(Icons.favorite_border),
+                                    onPressed: () {
+                                      wishlistProvider.toggleFavorite(product);
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            wishlistProvider.isFavorite(product)
+                                                ? 'Added to wishlist'
+                                                : 'Removed from wishlist',
+                                          ),
+                                          duration: const Duration(seconds: 1),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     },

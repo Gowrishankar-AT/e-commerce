@@ -11,7 +11,10 @@ class MainLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('E-Commerce App'),
+        title: InkWell(
+          onTap: () => context.go('/'),
+          child: const Text('E-Commerce App'),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.shopping_cart),
