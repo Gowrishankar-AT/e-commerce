@@ -10,6 +10,7 @@ import 'package:myapp/screens/order_history_screen.dart';
 import 'package:myapp/screens/order_tracking_screen.dart';
 import 'package:myapp/screens/product_detail_screen.dart';
 import 'package:myapp/screens/profile_screen.dart';
+import 'package:myapp/screens/signup_screen.dart';
 import 'package:myapp/screens/wishlist_screen.dart';
 
 void main() {
@@ -29,6 +30,10 @@ final _router = GoRouter(
     GoRoute(
       path: '/login',
       builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/signup',
+      builder: (context, state) => const SignUpScreen(),
     ),
     GoRoute(
       path: '/product/:id',

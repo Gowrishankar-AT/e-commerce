@@ -19,14 +19,14 @@ class ProfileScreen extends StatelessWidget {
             icon: const Icon(Icons.logout),
             onPressed: () {
               authProvider.logout();
-              context.go('/');
+              context.go('/login');
             },
           )
         ],
       ),
       body: Center(
         child: user != null
-            ? Text('Logged in as: ${user.email}')
+            ? Text('Logged in as: \${user.email}')
             : const Text('Not logged in'),
       ),
     );

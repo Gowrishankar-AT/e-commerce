@@ -10,7 +10,7 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final orderProvider = Provider.of<OrderProvider>(context);
-    final Order? order;
+    Order? order;
     try {
       order = orderProvider.orders.firstWhere((o) => o.id == orderId);
     } catch (e) {
@@ -18,9 +18,7 @@ class OrderDetailsScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Order Details'),
-      ),
+      appBar: AppBar(title: Text('Order Details')),
       body: order == null
           ? const Center(child: CircularProgressIndicator())
           : Padding(
@@ -28,25 +26,39 @@ class OrderDetailsScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Order ID: ${order.id}', style: Theme.of(context).textTheme.titleLarge),
+                  Text(
+                    'Order ID: ${order.id}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Date: ${order.date}', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Date: ${order.date}',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Total: \$${order.total.toStringAsFixed(2)}', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Total: \$${order.total.toStringAsFixed(2)}',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
-                  Text('Status: ${order.status}', style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Status: ${order.status}',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 16),
                   Text('Items:', style: Theme.of(context).textTheme.titleLarge),
                   Expanded(
                     child: ListView.builder(
                       itemCount: order.items.length,
                       itemBuilder: (context, index) {
-                        final item = order.items[index];
+                        final item = order!.items[index];
                         return ListTile(
                           leading: Image.network(item.product.imageUrl),
                           title: Text(item.product.name),
                           subtitle: Text('Quantity: ${item.quantity}'),
-                          trailing: Text('\$${item.product.price.toStringAsFixed(2)}'),
+                          trailing: Text(
+                            '\$${item.product.price.toStringAsFixed(2)}',
+                          ),
                         );
                       },
                     ),
