@@ -71,19 +71,21 @@ class ProductProvider with ChangeNotifier {
       rating: 4.5,
       reviews: [
         Review(
-            reviewerName: 'John Doe',
-            rating: 5,
-            comment: 'Excellent laptop! Highly recommended.'),
+          reviewerName: 'John Doe',
+          rating: 5,
+          comment: 'Excellent laptop! Highly recommended.',
+        ),
         Review(
-            reviewerName: 'Jane Smith',
-            rating: 4,
-            comment: 'Great value for the price.'),
+          reviewerName: 'Jane Smith',
+          rating: 4,
+          comment: 'Great value for the price.',
+        ),
       ],
       specifications: {
         'Processor': 'Intel Core i7',
         'RAM': '16GB',
         'Storage': '512GB SSD',
-        'Display': '15.6 Full HD',
+        'Display': '15.6" Full HD',
       },
     ),
     Product(
@@ -97,10 +99,15 @@ class ProductProvider with ChangeNotifier {
       rating: 4.2,
       reviews: [
         Review(
-            reviewerName: 'Alice',
-            rating: 5,
-            comment: 'So soft and comfortable!'),
-        Review(reviewerName: 'Bob', rating: 3, comment: 'A bit smaller than expected.'),
+          reviewerName: 'Alice',
+          rating: 5,
+          comment: 'So soft and comfortable!',
+        ),
+        Review(
+          reviewerName: 'Bob',
+          rating: 3,
+          comment: 'A bit smaller than expected.',
+        ),
       ],
       specifications: {
         'Material': '100% Cotton',
@@ -119,13 +126,15 @@ class ProductProvider with ChangeNotifier {
       rating: 4.8,
       reviews: [
         Review(
-            reviewerName: 'Charlie',
-            rating: 5,
-            comment: 'The best book for learning Flutter!'),
+          reviewerName: 'Charlie',
+          rating: 5,
+          comment: 'The best book for learning Flutter!',
+        ),
         Review(
-            reviewerName: 'David',
-            rating: 4,
-            comment: 'Very helpful and easy to understand.'),
+          reviewerName: 'David',
+          rating: 4,
+          comment: 'Very helpful and easy to understand.',
+        ),
       ],
       specifications: {
         'Author': 'John Smith',
@@ -144,10 +153,15 @@ class ProductProvider with ChangeNotifier {
       rating: 4.0,
       reviews: [
         Review(
-            reviewerName: 'Eve',
-            rating: 4,
-            comment: 'Makes great coffee, but a bit slow.'),
-        Review(reviewerName: 'Frank', rating: 4, comment: 'Good value for the money.'),
+          reviewerName: 'Eve',
+          rating: 4,
+          comment: 'Makes great coffee, but a bit slow.',
+        ),
+        Review(
+          reviewerName: 'Frank',
+          rating: 4,
+          comment: 'Good value for the money.',
+        ),
       ],
       specifications: {
         'Capacity': '12 cups',
