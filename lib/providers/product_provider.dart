@@ -94,7 +94,7 @@ class ProductProvider with ChangeNotifier {
       description:
           'A comfortable and stylish t-shirt made from 100% premium cotton. This t-shirt is perfect for everyday wear and is available in a variety of colors.',
       price: 25,
-      imageUrl: 'https://picsum.photos/id/2/400/300',
+      imageUrl: 'https://airtex.in/cdn/shop/files/Men-stylish-T-Shirt-Navy-blue-White-Turquoise-Blue-with-Red-stripe-Airtex-64887927-_1.jpg?v=1750049598',
       category: 'Clothing',
       rating: 4.2,
       reviews: [
@@ -117,18 +117,18 @@ class ProductProvider with ChangeNotifier {
     ),
     Product(
       id: '3',
-      name: 'Flutter for Beginners',
+      name: 'Jungle Book',
       description:
-          'A comprehensive guide to learning Flutter, Google\'s popular cross-platform mobile framework. This book is perfect for beginners who want to learn how to build beautiful and high-performance mobile apps.',
+          'A comprehensive guide to exploring The Jungle Book, Rudyard Kipling’s timeless tale set in the heart of the Indian jungle. This book is perfect for beginners who want to dive into a rich world of adventure, friendship, and survival, following the journey of Mowgli as he learns the laws of the wild among wolves, bears, and panthers.',
       price: 40,
-      imageUrl: 'https://picsum.photos/id/3/400/300',
+      imageUrl: 'https://c8.alamy.com/comp/T2XCK6/sher-khan-mowgli-baloo-hathi-the-jungle-book-1967-T2XCK6.jpg',
       category: 'Books',
       rating: 4.8,
       reviews: [
         Review(
           reviewerName: 'Charlie',
           rating: 5,
-          comment: 'The best book for learning Flutter!',
+          comment: 'The best book for Kids!',
         ),
         Review(
           reviewerName: 'David',
@@ -148,7 +148,7 @@ class ProductProvider with ChangeNotifier {
       description:
           'A modern and easy-to-use coffee maker that brews delicious coffee every time. This coffee maker features a programmable timer, a large carafe, and a keep-warm function.',
       price: 60,
-      imageUrl: 'https://picsum.photos/id/4/400/300',
+      imageUrl: 'https://www.thespruceeats.com/thmb/TcQPLvVoHOm3Joqav9mojms7ckg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/SES-Cuisnart_BurrGrind_DGB850WS_5-0157-Russell-Kilgore.jpg-f7801dd35ee542daab7a94539194b0b4.jpg',
       category: 'Home',
       rating: 4.0,
       reviews: [
