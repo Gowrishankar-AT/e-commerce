@@ -70,7 +70,7 @@ class ProductDetailScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8.0),
           Text(
-            '\${product.price}',
+            '₹ 2000',
             style: const TextStyle(fontSize: 20.0, color: Colors.grey),
           ),
           const SizedBox(height: 16.0),

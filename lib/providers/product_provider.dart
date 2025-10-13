@@ -83,7 +83,7 @@ class ProductProvider with ChangeNotifier {
         'Processor': 'Intel Core i7',
         'RAM': '16GB',
         'Storage': '512GB SSD',
-        'Display': '15.6\" Full HD',
+        'Display': '15.6 Full HD',
       },
     ),
     Product(

@@ -9,9 +9,18 @@ class OrderTrackingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final order = Provider.of<OrderProvider>(context)
-        .orders
-        .firstWhere((o) => o.id == orderId);
+    final orders = Provider.of<OrderProvider>(context).orders;
+    final index = orders.indexWhere((o) => o.id == orderId);
+
+    if (index == -1) {
+      // No matching order — show a simple fallback UI instead of crashing
+      return Scaffold(
+        appBar: AppBar(title: const Text('Order not found')),
+        body: const Center(child: Text('Order not found.')),
+      );
+    }
+
+    final order = orders[index];
 
     return Scaffold(
       appBar: AppBar(
